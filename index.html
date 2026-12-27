@@ -453,7 +453,14 @@ nav.scrolled {
   border-right: none;
 }
 /* Remove right border on right-column cards */
-.project-card:not(.wide):nth-child(even) { border-right: none; }
+.project-card:not(.wide):nth-child(odd) { border-right: none; }
+/* Étude de cas : toute la carte est cliquable, le lien reste visible */
+.project-card.case .project-cat,
+.project-card.case .project-link { opacity: 1; transform: none !important; }
+.project-card.case .project-link::after { content: ''; position: absolute; inset: 0; }
+.project-card.case img { filter: none; }
+.project-card.case:hover img { filter: brightness(0.7); }
+.project-card.case .project-overlay { background: linear-gradient(to top, rgba(9,8,10,0.95) 0%, rgba(9,8,10,0.55) 32%, transparent 60%); }
 
 .project-card img {
   width: 100%; height: 100%;
@@ -1218,7 +1225,7 @@ footer {
 
     <!-- Card 01: VitalPass — WIDE featured -->
     <div class="project-card wide reveal up">
-      <div class="project-number">01 / 07</div>
+      <div class="project-number">01 / 08</div>
       <div class="project-bg-fallback" style="position:absolute;inset:0;background:linear-gradient(135deg,#071a0e 0%,#0d2b1a 60%,#071410 100%);z-index:0"></div>
       <img src="vitalpass-cover.png" alt="VitalPass iOS App" style="position:relative;z-index:1" onerror="this.style.display='none'">
       <div class="project-overlay" style="z-index:2">
@@ -1237,7 +1244,7 @@ footer {
 
     <!-- Card 02: Joe for Design — WIDE -->
     <div class="project-card wide reveal up" style="transition-delay:0.05s">
-      <div class="project-number">02 / 07</div>
+      <div class="project-number">02 / 08</div>
       <img src="joe-design-macbook.jpg.png" alt="Joe for Design" onerror="this.style.background='linear-gradient(135deg,#0d0a07,#1a1208)'">
       <div class="project-overlay">
         <div class="project-cat">Studio Digital · Branding · Web Design</div>
@@ -1249,9 +1256,23 @@ footer {
       </div>
     </div>
 
-    <!-- Card 03: Rattan Palace -->
+    <!-- Card 03: Rattan Palace — ÉTUDE DE CAS — WIDE -->
+    <div class="project-card wide case reveal up" style="transition-delay:0.08s">
+      <div class="project-number">03 / 08</div>
+      <img src="rattan-palace/img/couverture.webp" alt="Rattan Palace : logo RP doré et cartes de visite noires" style="object-position:right center" loading="lazy">
+      <div class="project-overlay">
+        <div class="project-cat">Étude de cas · Identité visuelle · Arabe / Anglais</div>
+        <div class="project-name">Rattan Palace — Refonte de l'identité visuelle</div>
+        <div class="project-desc">Logo, couleurs, motif, cartes de visite et réseaux sociaux : l'histoire complète, de l'idée aux supports.</div>
+        <a href="rattan-palace/" class="project-link">
+          Voir l'étude de cas <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 04: Rattan Palace, site -->
     <div class="project-card reveal up" style="transition-delay:0.1s">
-      <div class="project-number">03 / 07</div>
+      <div class="project-number">04 / 08</div>
       <img src="WEBSITE VIEW DESKTOP.png" alt="Rattan Palace" onerror="this.style.background='linear-gradient(135deg,#0a0d07,#161a0d)'">
       <div class="project-overlay">
         <div class="project-cat">E-Commerce · PrestaShop · Identité Visuelle</div>
@@ -1263,9 +1284,9 @@ footer {
       </div>
     </div>
 
-    <!-- Card 04: Khayal -->
+    <!-- Card 05: Khayal -->
     <div class="project-card reveal up" style="transition-delay:0.15s">
-      <div class="project-number">04 / 07</div>
+      <div class="project-number">05 / 08</div>
       <img src="khayal-desktop.jpg" alt="Khayal & Co" onerror="this.style.background='linear-gradient(135deg,#08080a,#12101a)'">
       <div class="project-overlay">
         <div class="project-cat">Luxury UI · Site Vitrine · Minimalisme</div>
@@ -1277,9 +1298,9 @@ footer {
       </div>
     </div>
 
-    <!-- Card 05: Morpholia -->
+    <!-- Card 06: Morpholia -->
     <div class="project-card reveal up" style="transition-delay:0.2s">
-      <div class="project-number">05 / 07</div>
+      <div class="project-number">06 / 08</div>
       <img src="morpholia-project.png" alt="Morpholia" onerror="this.style.background='linear-gradient(135deg,#0a0710,#160d20)'">
       <div class="project-overlay">
         <div class="project-cat">UX Research · Accessibilité · Mode Inclusive</div>
@@ -1288,9 +1309,9 @@ footer {
       </div>
     </div>
 
-    <!-- Card 06: Interior 3D -->
+    <!-- Card 07: Interior 3D -->
     <div class="project-card reveal up" style="transition-delay:0.25s">
-      <div class="project-number">06 / 07</div>
+      <div class="project-number">07 / 08</div>
       <img src="design-dressing-1.jpg" alt="Architecture 3D" onerror="this.style.background='linear-gradient(135deg,#0a0807,#1a1410)'">
       <div class="project-overlay">
         <div class="project-cat">3D · AutoCAD · Architecture d'intérieur</div>
@@ -1299,9 +1320,9 @@ footer {
       </div>
     </div>
 
-    <!-- Card 07: Hilton — WIDE -->
+    <!-- Card 08: Hilton — WIDE -->
     <div class="project-card wide reveal up" style="transition-delay:0.3s">
-      <div class="project-number">07 / 07</div>
+      <div class="project-number">08 / 08</div>
       <img src="hilton-1.jpeg" alt="Hilton Hospitality" style="object-position:center" onerror="this.style.background='linear-gradient(135deg,#080609,#100d14)'">
       <div class="project-overlay">
         <div class="project-cat">Corporate UX · App Mobile · Hôtellerie de luxe</div>
@@ -2249,7 +2270,7 @@ footer {
 <div class="figma-modal" id="figmaModal" role="dialog" aria-label="Présentation VitalPass Figma">
   <div class="figma-modal-header">
     <div class="figma-modal-title">
-      <span>01 / 07</span>
+      <span>01 / 08</span>
       <strong>VitalPass — Présentation PMO</strong>
       <div class="figma-modal-badge">Apple Foundation × Simplon</div>
     </div>
