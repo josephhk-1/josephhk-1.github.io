@@ -473,6 +473,10 @@ nav.scrolled {
   filter: grayscale(40%) brightness(0.7);
 }
 .project-card:hover img { transform: scale(1.06); filter: grayscale(0%) brightness(0.5); }
+/* mouvement : l'image glisse et une lumière suit la souris */
+.project-card::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(380px circle at var(--lx,50%) var(--ly,50%), rgba(233,182,75,0.28), transparent 65%); }
+.project-card.bouge:hover::before { opacity: 1; }
+.project-card.bouge img { transition: transform 0.8s cubic-bezier(0.22,1,0.36,1), filter 0.5s, translate 0.35s ease-out; }
 
 .project-overlay {
   position: absolute; inset: 0; z-index: 2;
@@ -2386,6 +2390,20 @@ document.querySelectorAll('a, button, .project-card, .step-item, .tool-item').fo
   el.addEventListener('mouseenter', () => cursor.classList.add('expanded'));
   el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
 });
+
+/* ─── CARTES QUI RÉAGISSENT À LA SOURIS ─── */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.project-card').forEach(c => {
+    const img = c.querySelector('img');
+    c.classList.add('bouge');
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%');
+      if (img) img.style.translate = `${(0.5 - x) * 5}% ${(0.5 - y) * 5}%`;
+    });
+    c.addEventListener('pointerleave', () => { if (img) img.style.translate = ''; });
+  });
+}
 
 /* ─── SCROLL REVEAL ─── */
 function isInViewport(el) {

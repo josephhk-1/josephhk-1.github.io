@@ -432,6 +432,10 @@ $('[data-hex]').forEach(b=>b.addEventListener('click',async()=>{try{await naviga
 /* lumière sur le motif */
 const mo=document.getElementById('motif');
 mo.addEventListener('pointermove',e=>{const r=mo.getBoundingClientRect();mo.style.setProperty('--x',e.clientX-r.left+'px');mo.style.setProperty('--y',e.clientY-r.top+'px')});
+/* les cartes suivent la souris */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('.cartes img').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.transitionDuration='.12s';c.style.transform=`perspective(900px) rotateX(${(.5-(e.clientY-r.top)/r.height)*16}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*20}deg) scale(1.03)`});
+  c.addEventListener('pointerleave',()=>{c.style.transitionDuration='';c.style.transform=''})});
 </script>
 </body>
 </html>

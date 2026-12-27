@@ -144,6 +144,16 @@ h1{font-size:clamp(3.6rem,8.6vw,7.4rem);line-height:.92}
 .motif .txt{position:relative;padding:var(--gap) var(--pad) clamp(2.5rem,5vw,4rem);background:linear-gradient(transparent,rgba(29,29,27,.94) 45%)}
 .motif .lead{color:var(--cream)}
 
+/* carte qui se retourne */
+.table{background:#0C2550;border-radius:4px;padding:clamp(2.6rem,8vw,6rem) 1.2rem clamp(2rem,4vw,3rem);text-align:center;color:#d5dbe8;overflow:hidden}
+.table p{margin-top:2.4rem}.table a{color:#E9B64B;white-space:nowrap}
+.c3d{display:block;width:min(100%,640px);margin:0 auto;padding:0;border:0;background:none;cursor:inherit;perspective:1300px}
+.c3d:focus-visible{outline:3px solid #E9B64B;outline-offset:8px}
+.c3d span{position:relative;display:block;aspect-ratio:85/55;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.25,.45,1)}
+.c3d span.suit{transition:transform .12s linear}
+.c3d img{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.c3d img+img{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.c3d span{transition:none}}
 /* cartes */
 .cartes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
 .cartes img{width:100%;border-radius:3px;box-shadow:0 2px 4px rgba(60,42,10,.18),0 26px 50px -18px rgba(60,42,10,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -327,10 +337,13 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
 <section>
   <div class="wrap">
     <div class="head">
-      <div><div class="section-label reveal">05 — La carte de visite</div><h2 class="reveal">L'or devant, <em>l'essentiel derrière.</em></h2></div>
-      <p class="lead reveal">Au recto, le logo seul, prévu en dorure, et le motif en vernis relief. Au verso, un nom, trois contacts et un QR code vers le site.</p>
+      <div><div class="section-label reveal">05 — La carte de visite</div><h2 class="reveal">La couronne <em>est pour le client.</em></h2></div>
+      <p class="lead reveal">Au recto, la couronne du logo, seule, en dorure : on tient la carte au-dessus de sa tête et on la porte. Au verso, un nom, trois contacts et un QR code couronné. Il ouvre la carte digitale, où l'on peut prendre la couronne.</p>
     </div>
-    <img class="plein reveal" src="img/carte.webp" alt="Carte de visite Joe 4 Design : recto bleu nuit au logo doré, verso blanc" width="1800" height="1260" loading="lazy">
+    <div class="table reveal">
+      <button class="c3d" type="button" id="c3d" aria-label="Retourner la carte de visite"><span id="pivot"><img src="img/carte-recto.svg" alt="Recto : une grande couronne dorée et la phrase The crown is yours" width="850" height="550"><img src="img/carte-verso.svg" alt="Verso or : Joseph HAMDY KAMAL, trois contacts et un QR code couronné" width="850" height="550"></span></button>
+      <p>Cliquez pour la retourner. <a href="https://www.joefordesign.com/carte" target="_blank" rel="noopener">Prendre la couronne</a></p>
+    </div>
   </div>
 </section>
 
@@ -371,7 +384,7 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
       <li><h3>Logo</h3><span>4 versions, 6 variantes de couleur, en SVG, PDF et PNG</span></li>
       <li><h3>Charte graphique</h3><span>18 pages : logo, couleurs, typographies, motif, erreurs à éviter</span></li>
       <li><h3>Charte de communication</h3><span>16 pages sur le ton et les messages du studio</span></li>
-      <li><h3>Carte de visite</h3><span>Fichiers d'impression avec dorure et vernis relief séparés</span></li>
+      <li><h3>Carte de visite</h3><span>Fichier d'impression avec dorure séparée, et carte digitale animée</span></li>
       <li><h3>Réseaux sociaux</h3><span>Modèles de publications, bannières, vidéos et couvertures de stories</span></li>
       <li><h3>Site web</h3><span>En français et en anglais</span></li>
     </ul>
@@ -398,5 +411,12 @@ $('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.ad
 /* copie des couleurs */
 const aide=document.getElementById('aide');
 $('[data-hex]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.hex);aide.textContent=b.dataset.hex+' copié.'}catch{aide.textContent='Code couleur : '+b.dataset.hex}}));
+/* carte de visite : suit la souris, se retourne au clic, fait un tour en arrivant */
+{const c=document.getElementById('c3d'),v=document.getElementById('pivot'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;let dos=0,t;
+const tourne=(x,y)=>v.style.transform=`rotateX(${x}deg) rotateY(${dos*180+y}deg)`;
+c.addEventListener('click',()=>{dos=1-dos;v.classList.remove('suit');tourne(0,0)});
+if(!calme){c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();clearTimeout(t);t=setTimeout(()=>v.classList.add('suit'),250);tourne((.5-(e.clientY-r.top)/r.height)*18,((e.clientX-r.left)/r.width-.5)*24)});
+c.addEventListener('pointerleave',()=>{clearTimeout(t);v.classList.remove('suit');tourne(0,0)});
+const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();v.animate([{transform:'translateY(70px) rotateX(24deg) rotateY(-360deg)'},{transform:'none'}],{duration:1800,easing:'cubic-bezier(.2,1,.3,1)'})},{threshold:.3});o.observe(c)}}
 </script>
 </body></html>
