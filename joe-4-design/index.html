@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joe 4 Design, l'identité de mon studio — Joseph Hamdy Kamal</title>
+<meta name="description" content="Étude de cas : la refonte de l'identité visuelle de Joe 4 Design, mon studio de création graphique. Logo, couleurs, motif, carte de visite, réseaux sociaux et site.">
+<link rel="canonical" href="https://josephhk-1.github.io/joe-4-design/">
+<meta property="og:type" content="article"><meta property="og:title" content="Joe 4 Design, l'identité de mon studio">
+<meta property="og:description" content="Une couronne, un lien, un point. Étude de cas par Joseph Hamdy Kamal."><meta property="og:image" content="https://josephhk-1.github.io/joe-4-design/img/partage.jpg"><meta property="og:url" content="https://josephhk-1.github.io/joe-4-design/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* même base que le portfolio */
+:root{
+  --bg:#09080A; --border:rgba(201,164,110,.18); --gold:#C9A46E; --cream:#F0EAE0; --muted:#A89F92; --white:#F5F0E8;
+  /* couleurs Joe 4 Design */
+  --nuit:#020617; --bleu:#0C2550; --or:#D79E2B; --brume:#F4F5F8;
+  --pad:clamp(1.25rem,5vw,5rem); --gap:clamp(4.5rem,10vw,8.5rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);overflow-x:clip;line-height:1.7;font-size:1.0625rem;
+  background-image:linear-gradient(rgba(201,164,110,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,110,.025) 1px,transparent 1px);background-size:60px 60px}
+img,video,svg{display:block;max-width:100%}
+img,video{height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[lang=ar]{font-family:'Amiri',serif;direction:rtl;unicode-bidi:isolate}
+
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  body,body a,body button{cursor:none}
+  .cursor{display:block;position:fixed;top:0;left:0;width:20px;height:20px;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform .1s ease;
+    background:linear-gradient(var(--gold),var(--gold)) center/20px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) center/1px 20px no-repeat}
+  .cursor.expanded{transform:scale(2.5)}
+}
+
+nav{position:fixed;inset:0 0 auto;z-index:100;height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(9,8,10,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:.1em;text-decoration:none;white-space:nowrap}
+.nav-logo span{color:var(--gold)}
+.nav-r{display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem)}
+.nav-r a{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .3s;white-space:nowrap;padding:.7rem 0}
+.nav-r a:hover{color:var(--gold)}
+.nav-r .nav-cta{color:var(--bg);background:var(--gold);padding:.55rem 1.2rem;font-weight:500;transition:background .3s}
+.nav-r .nav-cta:hover{color:var(--bg);background:var(--cream)}
+
+.wrap{max-width:1200px;margin:0 auto}
+section{padding:var(--gap) var(--pad)}
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
+.section-label::before{content:'';width:32px;height:1px;background:currentColor;flex:none}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.6vw,4.4rem)}
+h1 em,h2 em{color:var(--gold);font-weight:300}
+h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.65rem;line-height:1.2}
+.lead{color:var(--muted);max-width:36rem;margin-top:1.6rem;text-wrap:pretty}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem 4rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+.head .lead{margin:0}
+.ivoire{background:var(--brume);color:var(--bleu)}
+.ivoire .section-label,.ivoire h2 em{color:#8A5A0C}
+.ivoire .lead,.ivoire p{color:#3F4A63}
+
+/* ouverture */
+.hero{padding:72px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,900px)}
+.hero-t{padding:clamp(3rem,7vw,6rem) var(--pad) clamp(2.5rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(3.6rem,8.6vw,7.4rem);line-height:.92}
+.hero .lead{font-size:1.2rem;color:var(--cream)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 2rem;margin-top:clamp(2.2rem,4vw,3.5rem);border-top:1px solid var(--border);padding-top:1.6rem;max-width:36rem}
+.meta dt{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.meta dd{color:var(--cream);line-height:1.5;margin-top:.2rem}
+.panneau{position:relative;background:var(--nuit);display:grid;place-items:center;overflow:hidden;min-height:440px}
+.motif-c{position:absolute;inset:0;background:url(img/motif.svg) center/72px auto;opacity:.3}
+.marque{position:relative;width:min(56%,400px);color:var(--rp-or);display:grid;justify-items:center}
+.marque svg,.v svg{fill:currentColor;width:100%;overflow:visible}
+.marque .lat{margin-top:11%;width:100%}.marque .arb{margin-top:7%;width:52%}
+@media (prefers-reduced-motion:no-preference){
+  .anim .pr{animation:g .9s .25s both cubic-bezier(.2,.8,.2,1)}
+  .anim .pp{animation:d .9s .6s both cubic-bezier(.2,.8,.2,1)}
+  .anim .pz{animation:m .8s 1.25s both cubic-bezier(.2,.8,.2,1)}
+  .marque .lat,.marque .arb{animation:o .8s 1.8s both}.marque .arb{animation-delay:2.05s}
+}
+@keyframes g{from{opacity:0;transform:translateX(-90px)}}
+@keyframes d{from{opacity:0;transform:translateX(90px)}}
+@keyframes m{from{opacity:0;transform:translateY(70px)}}
+@keyframes o{from{opacity:0}}
+
+/* idée */
+.idee{text-align:center}
+.idee .ar-t{font-size:clamp(3.4rem,10vw,8rem);line-height:1.35;color:var(--gold);font-weight:700}
+.mots{display:grid;grid-template-columns:1fr 1fr;max-width:980px;margin:clamp(2rem,4vw,3rem) auto 0;border-top:1px solid var(--border);text-align:left;direction:rtl}
+.mots>div{direction:ltr;padding:2rem clamp(1.2rem,3vw,2.6rem) 0}
+.mots>div+div{border-right:1px solid var(--border)}
+.mots b{font-size:2.1rem;color:var(--gold);line-height:1.5;display:block;text-align:left}
+.mots p{color:var(--muted)}
+.mots h3{margin-bottom:.5rem}
+
+/* avant / après */
+.aa{display:grid;gap:1rem}
+.aa-l{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.aa figure{position:relative;aspect-ratio:3/2;overflow:hidden;display:grid;place-items:center}
+.aa img{width:100%;height:100%;object-fit:cover}
+.aa .f-blanc{background:#fff}.aa .f-blanc img{object-fit:contain;padding:9%}
+.aa h3{display:flex;align-items:baseline;gap:1rem;padding-top:.4rem}
+.aa h3 span{font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--muted)}
+.aa h3:nth-of-type(2){margin-top:2rem}
+.t{display:grid;place-items:center;width:100%;height:100%}
+.t .marque{width:46%}
+
+/* logo */
+.ana-g{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.ana{fill:var(--nuit);width:100%;max-width:560px;margin:auto}
+.ana use{transition:fill .35s,opacity .35s}
+[data-on=r] .ana use:not(.pr),[data-on=p] .ana use:not(.pp),[data-on=z] .ana use:not(.pz){opacity:.13}
+[data-on=r] .pr,[data-on=p] .pp,[data-on=z] .pz{fill:#D79E2B}
+.part{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #d3d9e4;padding:1.4rem 0;font:inherit;color:inherit}
+.part:last-child{border-bottom:1px solid #d3d9e4}
+.part h3{transition:color .3s}.part[aria-pressed=true] h3{color:#8A6726}
+.part span{display:block;color:#3F4A63;margin-top:.25rem}
+.versions{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:clamp(3rem,6vw,5rem)}
+.v{aspect-ratio:4/3;display:grid;place-items:center;color:var(--c);background:var(--b)}
+.v .marque{color:inherit;width:52%}
+.v .marque *{animation:none!important}
+
+/* couleurs et lettres */
+.pal{display:grid;grid-template-columns:3fr 2fr 1.2fr 1.2fr 2fr;height:clamp(260px,34vw,400px)}
+.pal button{border:0;font:inherit;text-align:left;padding:1.2rem;display:flex;flex-direction:column;justify-content:space-between;background:var(--b);color:var(--c);transition:flex .3s,filter .3s;min-width:0}
+.pal button:first-child{box-shadow:inset 0 0 0 1px rgba(201,164,110,.3)}
+.pal strong{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;line-height:1.15}
+.pal code{font-family:'IBM Plex Mono',monospace;font-size:.82rem}
+.aide{color:var(--muted);font-size:.95rem;margin-top:.9rem}
+.lettres{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(3rem,7vw,6rem);border-top:1px solid var(--border)}
+.lettres>div{padding:2.4rem clamp(0rem,3vw,3rem) 0 0}
+.lettres>div+div{padding:2.4rem 0 0 clamp(0rem,3vw,3rem);border-left:1px solid var(--border);text-align:right}
+.lettres .g{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.12;color:var(--gold)}
+.lettres .g[lang=ar]{font-family:'Amiri',serif;font-weight:700;line-height:1.5}
+.lettres .p{margin-top:1.2rem;color:var(--cream)}
+.lettres .p[lang=ar]{font-family:'Cairo',sans-serif}
+.lettres small{display:block;margin-top:1.4rem;color:var(--muted);font-size:.95rem}
+
+/* motif */
+.motif{position:relative;padding:0;background:var(--nuit);min-height:clamp(480px,64vw,720px);display:grid;align-items:end;overflow:hidden}
+.motif .motif-c{position:absolute;inset:0;background:url(img/motif.svg) center/72px auto;opacity:.3}
+.motif .lum{opacity:.95;-webkit-mask:radial-gradient(circle 260px at var(--x,68%) var(--y,38%),#000 0,rgba(0,0,0,.5) 45%,transparent 100%);mask:radial-gradient(circle 260px at var(--x,68%) var(--y,38%),#000 0,rgba(0,0,0,.5) 45%,transparent 100%)}
+.motif .txt{position:relative;padding:var(--gap) var(--pad) clamp(2.5rem,5vw,4rem);background:linear-gradient(transparent,rgba(29,29,27,.94) 45%)}
+.motif .lead{color:var(--cream)}
+
+/* cartes */
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
+.cartes img{width:100%;border-radius:3px;box-shadow:0 2px 4px rgba(60,42,10,.18),0 26px 50px -18px rgba(60,42,10,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cartes h3{grid-column:1/-1}.cartes h3:not(:first-child){margin-top:1.8rem}
+@media (hover:hover){.cartes img:hover{transform:translateY(-6px)}}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 2rem;margin-top:clamp(2.5rem,5vw,4rem);border-top:1px solid #d3d9e4;padding-top:1.6rem}
+.specs dt{font-weight:600}.specs dd{color:#3F4A63;line-height:1.55}
+.note{margin-top:2rem;font-size:.95rem}
+
+/* réseaux */
+.soc{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,2fr);gap:1rem;align-items:start}
+.soc video{width:100%;aspect-ratio:9/16;background:var(--nuit);object-fit:cover}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.posts img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.unes{aspect-ratio:4/5;min-height:0;display:grid;grid-template-columns:repeat(2,31%);place-content:space-evenly;background:var(--nuit)}
+.posts .unes img{border-radius:50%;aspect-ratio:1}
+.cap{color:var(--muted);font-size:.95rem;margin-top:1rem;max-width:44rem}
+
+/* site */
+.site{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.lien{display:inline-block;margin-top:1.6rem;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding:.4rem 0;transition:color .3s,border-color .3s}
+.lien:hover{color:var(--cream);border-color:var(--cream)}
+
+/* livrables */
+.liv{list-style:none;border-top:1px solid var(--border)}
+.liv li{display:grid;grid-template-columns:1fr 1.5fr;gap:.3rem 2rem;padding:1.3rem 0;border-bottom:1px solid var(--border);align-items:baseline}
+.liv span{color:var(--muted)}
+
+.fin{text-align:center;border-top:1px solid var(--border)}
+.fin .btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2.4rem}
+.btn{font-weight:500;text-decoration:none;padding:.95rem 1.9rem;background:var(--gold);color:var(--bg);transition:background .3s,color .3s,border-color .3s;border:1px solid var(--gold)}
+.btn:hover{background:var(--cream);border-color:var(--cream)}
+.btn.b2{background:none;color:var(--gold)}.btn.b2:hover{color:var(--cream)}
+footer{border-top:1px solid var(--border);padding:1.8rem var(--pad);display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;color:var(--muted);font-size:.95rem}
+footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gold)}
+
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.js .reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .panneau{order:-1;min-height:0;aspect-ratio:5/4}
+  .hero-t{padding-top:3rem}
+  .head,.ana-g,.site{grid-template-columns:1fr;align-items:start}
+  .versions{grid-template-columns:1fr 1fr}
+  .specs{grid-template-columns:1fr 1fr}
+  .soc{grid-template-columns:1fr}
+  .soc video{max-width:360px;margin:0 auto}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .nav-r .nav-cta{display:none}
+  .mots,.cartes,.lettres{grid-template-columns:1fr}
+  .mots>div{padding-inline:0}.mots>div+div{border-right:0;border-top:1px solid var(--border);margin-top:2rem}
+  .aa-l{grid-template-columns:1fr 1fr}.aa-l figure:last-child{grid-column:1/-1}
+  .pal{grid-template-columns:1fr;height:auto}.pal button{flex-direction:row;align-items:center;padding:1.3rem 1.1rem}
+  .lettres>div+div{border-left:0;border-top:1px solid var(--border);margin-top:2.4rem;padding-left:0}
+  .posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .liv li{grid-template-columns:1fr}
+}
+
+.jo{font-family:'Jost',sans-serif}
+.panneau .marque{width:min(58%,420px)}
+.panneau .marque img{width:100%}
+.panneau .motif-c{-webkit-mask:radial-gradient(circle at 50% 50%,transparent 34%,#000 75%);mask:radial-gradient(circle at 50% 50%,transparent 34%,#000 75%)}
+@media (prefers-reduced-motion:no-preference){.panneau .marque{animation:mj 1.1s .25s both cubic-bezier(.2,.8,.2,1)}}
+@keyframes mj{from{opacity:0;transform:translateY(24px)}}
+.signes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.signes div{background:var(--nuit);border:1px solid #16213f;padding:clamp(1.6rem,3vw,2.6rem);display:flex;flex-direction:column}
+.signes svg{height:clamp(110px,13vw,170px);width:auto;max-width:78%;margin:0 auto clamp(1.6rem,3vw,2.6rem);overflow:visible}
+.signes h3{font-family:'Jost',sans-serif;font-size:1.45rem}
+.signes p{color:var(--muted);margin-top:.4rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.duo h3{padding-bottom:.2rem}
+.duo figure{aspect-ratio:3/2;display:grid;place-items:center;background:#fff}
+.duo figure.n{background:var(--nuit);box-shadow:inset 0 0 0 1px #16213f}
+.duo img{width:46%}
+.quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.quatre figure{margin:0}
+.quatre .f{aspect-ratio:4/3;display:grid;place-items:center;background:var(--b)}
+.quatre img{width:58%}.quatre .ic img{width:24%}
+.quatre figcaption{margin-top:.8rem;line-height:1.5}.quatre strong{display:block;font-weight:600}.quatre span{color:#3F4A63}
+.pal{margin-top:clamp(3rem,6vw,5rem);grid-template-columns:5fr 2fr 1.3fr 1fr 1fr 2fr}
+.pal strong{font-family:'Jost',sans-serif;font-weight:500;font-size:1.15rem}
+.ivoire .aide{color:#3F4A63}
+.plein{width:100%}
+.soc2{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,2fr);gap:1rem;align-items:start}
+.soc2 video{width:100%;aspect-ratio:9/16;background:var(--nuit);object-fit:cover}
+.posts+img{width:100%;margin-top:1rem}
+.posts img{height:auto}
+.nav-sup{margin-top:1rem}
+.fenetre{height:clamp(420px,56vw,640px);overflow-y:auto;border:1px solid var(--border);overscroll-behavior:auto;scrollbar-color:var(--gold) transparent}
+.fenetre img{width:100%}
+@media (max-width:900px){.quatre{grid-template-columns:1fr 1fr}.soc2{grid-template-columns:1fr}.soc2 video{max-width:360px;margin:0 auto}}
+@media (max-width:640px){.signes{grid-template-columns:1fr}.pal{grid-template-columns:1fr}.duo{gap:.7rem}.duo img{width:64%}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="hk" d="M368 150.59H446V352.09H604V150.59H682V404.12L915.02 150.59H948.98L852.68 255.36L996.99 610.59H866.52L762.2 353.8L682 441.06V610.59H604V377.09H446V610.59H368ZM222 150.59H300V467.59C300 550.43 232.85 617.59 150 617.59C67.15 617.59 0 550.43 0 467.59H78C78 536.63 110.23 592.59 150 592.59C189.77 592.59 222 536.63 222 467.59Z"/><path id="dt" d="M1102.99 569.59C1102.99 592.23 1084.63 610.59 1061.99 610.59C1039.35 610.59 1020.99 592.23 1020.99 569.59C1020.99 546.95 1039.35 528.59 1061.99 528.59C1084.63 528.59 1102.99 546.95 1102.99 569.59Z"/><path id="cr" d="M202.26 116.59 183.19 51.42C182.44 51.55 181.68 51.62 180.9 51.62C173.53 51.62 167.55 45.64 167.55 38.27C167.55 30.9 173.53 24.92 180.9 24.92C188.27 24.92 194.25 30.9 194.25 38.27C194.25 43.79 190.9 48.52 186.13 50.56C207.73 75.88 240.3 76.57 255.26 25.41C250.76 23.26 247.65 18.67 247.65 13.35C247.65 5.98 253.63 0 261 0C268.37 0 274.35 5.98 274.35 13.35C274.35 18.67 271.24 23.26 266.74 25.41C281.7 76.57 314.27 75.88 335.87 50.56C331.1 48.52 327.75 43.79 327.75 38.27C327.75 30.9 333.73 24.92 341.1 24.92C348.47 24.92 354.45 30.9 354.45 38.27C354.45 45.64 348.47 51.62 341.1 51.62C340.32 51.62 339.56 51.55 338.81 51.42L319.74 116.59Z"/></defs></svg>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<nav aria-label="Navigation"><a href="../" class="nav-logo">JOSEPH<span>.</span>HK</a><div class="nav-r"><a href="../#portfolio">← Tous les projets</a><a href="../#contact" class="nav-cta">Contact</a></div></nav>
+<main>
+<section class="hero">
+  <div class="hero-t">
+    <div class="section-label">Étude de cas</div>
+    <h1>Joe 4<br><em>Design.</em></h1>
+    <p class="lead">Refaire l'image de son propre studio, avec les mêmes exigences que pour un client.</p>
+    <dl class="meta">
+      <div><dt>Projet</dt><dd>Mon studio de création graphique</dd></div>
+      <div><dt>Mon rôle</dt><dd>Fondateur et graphiste</dd></div>
+      <div><dt>Période</dt><dd>2026</dd></div>
+      <div><dt>Site</dt><dd><a href="https://www.joefordesign.com/" target="_blank" rel="noopener">joefordesign.com</a></dd></div>
+    </dl>
+  </div>
+  <div class="panneau"><div class="motif-c"></div><div class="marque"><img src="img/logo-or.svg" alt="Logo Joe 4 Design doré : JHK, une couronne et un point" width="1103" height="795"></div></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="section-label reveal">01 — L'idée</div><h2 class="reveal">Donner aux petites entreprises <em>l'image d'une grande.</em></h2></div>
+      <p class="lead reveal">C'est la mission du studio. Le logo la raconte avec trois signes.</p>
+    </div>
+    <div class="signes reveal">
+      <div><svg viewBox="0 0 1103 618" aria-hidden="true"><use href="#hk" fill="#1b2747"/><use href="#dt" fill="#1b2747"/><use href="#cr" fill="#D79E2B"/></svg><h3>La couronne</h3><p>Posée sur le J, mais elle est pour le client. C'est lui que le design met en valeur.</p></div>
+      <div><svg viewBox="0 0 1103 618" aria-hidden="true"><use href="#hk" fill="#fff"/><use href="#dt" fill="#1b2747"/><use href="#cr" fill="#1b2747"/></svg><h3>Le lien</h3><p>Le H et le K partagent un même trait : l'idée du client et le travail du studio avancent ensemble.</p></div>
+      <div><svg viewBox="0 0 1103 618" aria-hidden="true"><use href="#hk" fill="#1b2747"/><use href="#dt" fill="#D79E2B"/><use href="#cr" fill="#1b2747"/></svg><h3>Le point</h3><p>Le travail est fini, précis, prêt à servir. Il termine aussi tous les titres de la marque.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="section-label reveal">02 — Avant, après</div><h2 class="reveal">Un logo qui tient <em>aussi dans le noir.</em></h2></div>
+      <p class="lead reveal">L'ancien logo disparaissait sur un fond foncé. J'ai gardé les lettres, la couronne et le point, puis j'ai tout redessiné : des pleins épais, des traits fins et une couronne simplifiée.</p>
+    </div>
+    <div class="duo reveal">
+      <h3>Avant</h3><h3>Après</h3>
+      <figure><img src="img/ancien-logo.webp" alt="Ancien logo bleu sur fond blanc" loading="lazy" width="900" height="577"></figure>
+      <figure><img src="img/logo-bleu.svg" alt="Nouveau logo bleu et or sur fond blanc" loading="lazy" width="1103" height="795"></figure>
+      <figure class="n"><img src="img/ancien-logo.webp" alt="Ancien logo bleu, peu lisible sur fond foncé" loading="lazy" width="900" height="577"></figure>
+      <figure class="n"><img src="img/logo-clair.svg" alt="Nouveau logo blanc et or, lisible sur fond foncé" loading="lazy" width="1103" height="795"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ivoire">
+  <div class="wrap">
+    <div class="section-label reveal">03 — Le système</div>
+    <h2 class="reveal" style="margin-bottom:clamp(2.5rem,5vw,4rem)">Quatre versions, <em>une seule voix.</em></h2>
+    <div class="quatre reveal">
+      <figure><div class="f" style="--b:#fff"><img src="img/logo-bleu.svg" alt="" loading="lazy"></div><figcaption><strong>Logo complet</strong><span>Devis, affiches, enseigne</span></figcaption></figure>
+      <figure><div class="f" style="--b:#020617"><img src="img/logo-horizontal.svg" alt="" loading="lazy" style="width:74%"></div><figcaption><strong>Logo horizontal</strong><span>Menu du site, pied de page</span></figcaption></figure>
+      <figure><div class="f" style="--b:#0C2550"><img src="img/logo-monogramme.svg" alt="" loading="lazy"></div><figcaption><strong>Monogramme</strong><span>Carte, tampon, petits formats</span></figcaption></figure>
+      <figure><div class="f ic" style="--b:#fff"><img src="img/logo-icone.svg" alt="" loading="lazy"></div><figcaption><strong>Icône</strong><span>Photo de profil, application</span></figcaption></figure>
+    </div>
+    <div class="pal reveal">
+      <button type="button" data-hex="#020617" style="--b:#020617;--c:#fff"><strong>Nuit</strong><code>#020617</code></button>
+      <button type="button" data-hex="#0C2550" style="--b:#0C2550;--c:#fff"><strong>Bleu JHK</strong><code>#0C2550</code></button>
+      <button type="button" data-hex="#D79E2B" style="--b:#D79E2B;--c:#020617"><strong>Or Joe</strong><code>#D79E2B</code></button>
+      <button type="button" data-hex="#FBE38E" style="--b:#FBE38E;--c:#020617"><strong>Or clair</strong><code>#FBE38E</code></button>
+      <button type="button" data-hex="#8A5A0C" style="--b:#8A5A0C;--c:#fff"><strong>Or profond</strong><code>#8A5A0C</code></button>
+      <button type="button" data-hex="#FFFFFF" style="--b:#fff;--c:#0C2550"><strong>Blanc</strong><code>#FFFFFF</code></button>
+    </div>
+    <p class="aide" id="aide" aria-live="polite">Cliquez sur une couleur pour copier son code. L'or est un bijou : plus il est rare, plus il se voit.</p>
+  </div>
+</section>
+
+<section class="motif" id="motif">
+  <div class="motif-c" style="opacity:.42"></div>
+  <div class="txt" style="background:linear-gradient(transparent,rgba(2,6,23,.95) 45%)"><div class="wrap">
+    <div class="section-label reveal">04 — Le motif</div>
+    <h2 class="reveal">Le bord de la couronne, <em>répété.</em></h2>
+    <p class="lead reveal">Un creux, une pointe, une perle. Le motif reste sur un bord ou dans un coin, et s'arrête avant les textes.</p>
+  </div></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="section-label reveal">05 — La carte de visite</div><h2 class="reveal">L'or devant, <em>l'essentiel derrière.</em></h2></div>
+      <p class="lead reveal">Au recto, le logo seul, prévu en dorure, et le motif en vernis relief. Au verso, un nom, trois contacts et un QR code vers le site.</p>
+    </div>
+    <img class="plein reveal" src="img/carte.webp" alt="Carte de visite Joe 4 Design : recto bleu nuit au logo doré, verso blanc" width="1800" height="1260" loading="lazy">
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="section-label reveal">06 — Les réseaux sociaux</div><h2 class="reveal">Une idée <em>par image.</em></h2></div>
+      <p class="lead reveal">Un conseil, une question, un avant-après : chaque type de publication a son modèle, et on reconnaît le studio au premier regard.</p>
+    </div>
+    <div class="soc2 reveal">
+      <video controls playsinline preload="none" poster="img/reel-poster.webp" width="1080" height="1920" aria-label="Vidéo de présentation de Joe 4 Design, 17 secondes"><source src="img/reel.mp4" type="video/mp4"></video>
+      <div>
+        <div class="posts">
+          <img src="img/post-conseil.webp" alt="Publication conseil : Votre menu se lit-il bien sur téléphone ?" width="810" height="1013" loading="lazy">
+          <img src="img/post-question.webp" alt="Publication question : Quel support vous apporte le plus de clients ?" width="810" height="1013" loading="lazy">
+          <img src="img/post-avant-apres.webp" alt="Publication avant-après du logo" width="810" height="1013" loading="lazy">
+        </div>
+        <img src="img/banniere.webp" alt="Bannière LinkedIn : Vos idées méritent un design qui vend" width="1584" height="396" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap site">
+    <div class="fenetre reveal" tabindex="0" role="region" aria-label="Aperçu du site, à faire défiler"><img src="img/site.webp" alt="Page d'accueil de joefordesign.com avec la nouvelle identité" loading="lazy"></div>
+    <div class="reveal"><div class="section-label">07 — Le site</div><h2 style="font-size:clamp(2.1rem,3.8vw,3.1rem)">Des prix affichés, <em>rien de caché.</em></h2>
+    <p class="lead">Le site a été refait avec la nouvelle identité, en français et en anglais. Les réalisations d'abord, les tarifs ensuite, et un devis en un message.</p>
+    <a class="lien" href="https://www.joefordesign.com/" target="_blank" rel="noopener">Visiter joefordesign.com</a></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-label reveal">08 — Ce qui a été créé</div>
+    <h2 class="reveal" style="margin-bottom:2.5rem">Tout le studio, <em>dans un même langage.</em></h2>
+    <ul class="liv reveal">
+      <li><h3>Logo</h3><span>4 versions, 6 variantes de couleur, en SVG, PDF et PNG</span></li>
+      <li><h3>Charte graphique</h3><span>18 pages : logo, couleurs, typographies, motif, erreurs à éviter</span></li>
+      <li><h3>Charte de communication</h3><span>16 pages sur le ton et les messages du studio</span></li>
+      <li><h3>Carte de visite</h3><span>Fichiers d'impression avec dorure et vernis relief séparés</span></li>
+      <li><h3>Réseaux sociaux</h3><span>Modèles de publications, bannières, vidéos et couvertures de stories</span></li>
+      <li><h3>Site web</h3><span>En français et en anglais</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fin">
+  <h2 class="reveal">Un projet <em>en tête ?</em></h2>
+  <div class="btns reveal"><a class="btn" href="https://www.joefordesign.com/#contact" target="_blank" rel="noopener">Demander un devis au studio</a><a class="btn b2" href="../rattan-palace/">Voir l'étude Rattan Palace</a></div>
+</section>
+</main>
+<footer><div>© 2026 Joseph Hamdy Kamal</div><div><a href="https://www.linkedin.com/company/111306438/" target="_blank" rel="noopener">LinkedIn Joe 4 Design</a><a href="mailto:joe4design.jhk@gmail.com">Email</a></div></footer>
+<script>
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+/* apparition au défilement */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  $('.reveal').forEach(e=>io.observe(e));
+}else $('.reveal').forEach(e=>e.classList.add('visible'));
+/* curseur du portfolio */
+const cur=document.getElementById('cursor');
+addEventListener('mousemove',e=>{cur.style.left=e.clientX-10+'px';cur.style.top=e.clientY-10+'px'});
+$('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('expanded'));el.addEventListener('mouseleave',()=>cur.classList.remove('expanded'))});
+/* copie des couleurs */
+const aide=document.getElementById('aide');
+$('[data-hex]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.hex);aide.textContent=b.dataset.hex+' copié.'}catch{aide.textContent='Code couleur : '+b.dataset.hex}}));
+</script>
+</body></html>

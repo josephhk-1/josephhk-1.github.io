@@ -458,6 +458,9 @@ nav.scrolled {
 .project-card.case .project-cat,
 .project-card.case .project-link { opacity: 1; transform: none !important; }
 .project-card.case .project-link::after { content: ''; position: absolute; inset: 0; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.project-card.case .project-link.site { position: relative; z-index: 1; }
+.project-card.case .project-link.site::after { content: none; }
 .project-card.case img { filter: none; }
 .project-card.case:hover img { filter: brightness(0.7); }
 .project-card.case .project-overlay { background: linear-gradient(to top, rgba(9,8,10,0.95) 0%, rgba(9,8,10,0.55) 32%, transparent 60%); }
@@ -1020,6 +1023,14 @@ footer {
   .project-card.wide { grid-column: span 1; aspect-ratio: 4/3; border-right: none; }
   .project-card:not(.wide):nth-child(even) { border-right: none; }
   .project-card { border-right: none; }
+  .project-card img[src^="vitalpass"] { opacity: 0.3; }
+  /* Études de cas : image au-dessus, texte en dessous */
+  .project-card.wide.case { aspect-ratio: auto; }
+  .project-card.case img { height: auto; aspect-ratio: 16/10; }
+  .project-card.case .project-overlay { position: static; background: var(--bg-warm); padding: 1.5rem; }
+  .project-card.case .project-desc { max-height: none; opacity: 1; }
+  .project-card.case .project-cat { line-height: 1.7; letter-spacing: 0.15em; }
+  .project-card.case .project-link { padding: 0.4rem 0; }
   .form-row { grid-template-columns: 1fr; }
   .info-grid { grid-template-columns: 1fr; }
   .info-item { border-right: none; }
@@ -1227,7 +1238,7 @@ footer {
     <div class="project-card wide reveal up">
       <div class="project-number">01 / 08</div>
       <div class="project-bg-fallback" style="position:absolute;inset:0;background:linear-gradient(135deg,#071a0e 0%,#0d2b1a 60%,#071410 100%);z-index:0"></div>
-      <img src="vitalpass-cover.png" alt="VitalPass iOS App" style="position:relative;z-index:1" onerror="this.style.display='none'">
+      <img src="vitalpass-cover.png" alt="VitalPass iOS App" style="position:relative;z-index:1;object-position:right center" onerror="this.style.display='none'">
       <div class="project-overlay" style="z-index:2">
         <div class="project-cat">iOS App · PMO · UI/UX Figma · Swift/SwiftUI · Tech For Good</div>
         <div class="project-name">VitalPass — App iOS d'Urgence Médicale</div>
@@ -1242,17 +1253,22 @@ footer {
       </div>
     </div>
 
-    <!-- Card 02: Joe for Design — WIDE -->
-    <div class="project-card wide reveal up" style="transition-delay:0.05s">
+    <!-- Card 02: Joe 4 Design — ÉTUDE DE CAS — WIDE -->
+    <div class="project-card wide case reveal up" style="transition-delay:0.05s">
       <div class="project-number">02 / 08</div>
-      <img src="joe-design-macbook.jpg.png" alt="Joe for Design" onerror="this.style.background='linear-gradient(135deg,#0d0a07,#1a1208)'">
+      <img src="joe-4-design/img/couverture.webp" alt="Joe 4 Design : logo JHK doré et carte de visite" style="object-position:right center" loading="lazy">
       <div class="project-overlay">
-        <div class="project-cat">Studio Digital · Branding · Web Design</div>
-        <div class="project-name">Joe for Design</div>
-        <div class="project-desc">Mon studio digital personnel — conception de bout en bout d'une plateforme de services créatifs axée sur l'acquisition client et la conversion.</div>
-        <a href="https://joefordesign.com" target="_blank" class="project-link">
-          joefordesign.com <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
+        <div class="project-cat">Étude de cas · Studio · Branding · Web Design</div>
+        <div class="project-name">Joe 4 Design — L'identité de mon studio</div>
+        <div class="project-desc">Mon studio de création graphique, refait de bout en bout : logo, carte de visite, réseaux sociaux et site.</div>
+        <div class="project-links">
+          <a href="joe-4-design/" class="project-link">
+            Voir l'étude de cas <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+          </a>
+          <a href="https://www.joefordesign.com" target="_blank" class="project-link site">
+            joefordesign.com <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
       </div>
     </div>
 
