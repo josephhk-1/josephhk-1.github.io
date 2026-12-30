@@ -274,6 +274,8 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
 .rue *{transition:fill .9s,opacity .9s}
 .ciel{fill:#cfdde8}.mur{fill:#d9c7ab}.mur2{fill:#bda98b}.volet{fill:#f3f1ec}.verre{fill:#8fa5b3}.corniche{fill:#efe6d6}.vitre{fill:#3c4a54}.sol{fill:#8d8a86}.plaque{fill:#fff}.halo{fill:url(#hl);opacity:0}.nuit-seul{opacity:0}
 .nuit .ciel{fill:#0a1020}.nuit .mur{fill:#2b2724}.nuit .mur2{fill:#1d1a18}.nuit .volet{fill:#4a4845}.nuit .verre{fill:#141b22}.nuit .corniche{fill:#3a3531}.nuit .vitre{fill:#7a5426}.nuit .pend use{fill:#FFDC93}.pend use{fill:#E9A94D}.nuit .sol{fill:#131418}.nuit .plaque{fill:#fffdf4}.nuit .halo{opacity:.75}.nuit .nuit-seul{opacity:1}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2vw,1.6rem)}.photos img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:640px){.photos{grid-template-columns:1fr}}
 .bascule{display:inline-flex;margin-top:1.2rem;border:1px solid var(--gold)}
 .bascule button{font:500 1rem 'DM Sans',sans-serif;background:none;border:0;color:var(--gold);padding:.75rem 1.5rem;min-height:44px}
 .bascule button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
@@ -358,8 +360,13 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
       <div><div class="section-label reveal">03 — Dans la rue</div><h2 class="reveal">Le logo est sur <em>l'enseigne du salon.</em></h2></div>
       <p class="lead reveal">Il est accroché rue Raspail, à Saint-Ouen, perpendiculaire à la façade. On le voit en marchant, avant même la vitrine.</p>
     </div>
-    <div class="reveal">
-      <div class="scene" id="scene" role="img" aria-label="Dessin d'une façade de salon avec l'enseigne Étoiles, de jour ou de nuit"><svg class="rue" viewBox="0 0 1200 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <div class="photos reveal">
+      <figure><img src="img/facade.webp" alt="La façade du salon rue Raspail, avec l'enseigne Étoiles au-dessus du trottoir" loading="lazy"><figcaption class="legende">Le salon, rue Raspail, à Saint-Ouen.</figcaption></figure>
+      <figure><img src="img/enseigne.webp" alt="Gros plan sur l'enseigne Étoiles, coiffure femme et homme" loading="lazy"><figcaption class="legende">L'enseigne, vue par un passant.</figcaption></figure>
+    </div>
+    <div class="reveal" style="margin-top:clamp(3rem,6vw,5rem)">
+      <h3 style="margin-bottom:1.4rem">Et la nuit ?</h3>
+      <div class="scene nuit" id="scene" role="img" aria-label="Dessin d'une façade de salon avec l'enseigne Étoiles, de jour ou de nuit"><svg class="rue" viewBox="0 0 1200 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
 <rect class="ciel" width="1200" height="720"/>
 <g class="nuit-seul"><circle cx="905" cy="60" r="2" fill="#fff"/><circle cx="980" cy="130" r="1.5" fill="#fff"/><circle cx="1060" cy="50" r="2.2" fill="#fff"/><circle cx="1130" cy="170" r="1.6" fill="#fff"/><circle cx="1010" cy="230" r="1.4" fill="#fff"/><circle cx="1165" cy="80" r="1.5" fill="#fff"/><circle cx="940" cy="190" r="1.3" fill="#fff"/></g>
 <path class="mur" d="M0 0H860V720H0Z"/><path class="mur2" d="M860 0h26v720h-26z"/>
@@ -379,8 +386,8 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
 <rect x="882" y="202" width="256" height="256" rx="4" fill="#0d0f12"/><rect class="plaque" x="889" y="209" width="242" height="242"/>
 <svg x="897" y="217" width="226" height="226" viewBox="0 0 1550 1550"><use href="#nom"/><image href="img/etoiles.webp" x="1237.5" width="312.5" height="390.6"/><use href="#coif"/><use href="#fh"/><image href="img/embleme.webp" x="431" y="1156" width="687.5" height="343.75"/></svg>
 </svg></div>
-      <div class="bascule" role="group" aria-label="Éclairage de la scène"><button type="button" data-n="" aria-pressed="true">Le jour</button><button type="button" data-n="1" aria-pressed="false">La nuit</button></div>
-      <p class="legende">Façade imaginée et dessinée pour cette étude.</p>
+      <div class="bascule" role="group" aria-label="Éclairage de la scène"><button type="button" data-n="" aria-pressed="false">Le jour</button><button type="button" data-n="1" aria-pressed="true">La nuit</button></div>
+      <p class="legende">Façade imaginée et dessinée pour cette étude, avec une enseigne éclairée.</p>
     </div>
   </div>
 </section>
