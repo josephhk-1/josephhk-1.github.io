@@ -294,6 +294,9 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
 .legende{color:var(--muted);margin-top:1.4rem;font-size:.95rem}
 .faits{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 2.5rem;border-top:1px solid var(--border);padding-top:1.8rem}
 .faits dt{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.1;color:var(--gold)}.faits dd{color:var(--muted);margin-top:.5rem}
+.rech{margin-top:clamp(3rem,6vw,5rem)}.rech p{color:var(--muted);margin-top:.5rem}.rech .legende{margin-top:1.8rem}.rech ol{list-style:none;margin-top:1.8rem;display:grid;gap:.9rem}
+.rech li{display:grid;grid-template-columns:12rem 1fr 4.5rem;gap:1.2rem;align-items:center}.rech i{display:block;height:26px;width:var(--l);background:#4a5661}.rech .g i{background:var(--etoile)}.rech b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.rech li{grid-template-columns:1fr auto;gap:.3rem 1rem}.rech i{grid-row:2;grid-column:1/-1;height:18px}}
 @media (max-width:900px){.panneau .et{width:58%}.tailles{grid-template-columns:1fr 1fr}.tailles figure:first-child{grid-column:1/-1}}
 @media (max-width:640px){.deux,.faits{grid-template-columns:1fr}.scene{aspect-ratio:4/5}.tailles .f{min-height:200px}}
 </style>
@@ -417,10 +420,16 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
       <p class="lead reveal">L'enseigne parle à ceux qui passent dans la rue. La fiche Google parle à ceux qui cherchent un coiffeur sur leur téléphone. Je l'ai créée, puis je l'ai alimentée.</p>
     </div>
     <dl class="faits reveal">
-      <div><dt>Créée</dt><dd>Étoiles Coiffeur, 16 rue Raspail, 93400 Saint-Ouen-sur-Seine</dd></div>
-      <div><dt>Alimentée</dt><dd>La fiche a été travaillée après sa création</dd></div>
-      <div><dt>5,0 sur Google</dt><dd>1 312 avis, relevé le 30 décembre 2026. Cette note, le salon la doit à son travail.</dd></div>
+      <div><dt>17 977</dt><dd>personnes ont vu la fiche</dd></div>
+      <div><dt>1 148</dt><dd>actions depuis la fiche : appels, réservations, itinéraires, clics</dd></div>
+      <div><dt>89 %</dt><dd>des vues viennent d'un téléphone</dd></div>
     </dl>
+    <div class="rech reveal">
+      <h3>Plus d'une recherche sur deux dit « coiffeur », sans nom de salon.</h3>
+      <p>Les cinq recherches qui affichent le plus la fiche, sur 7 269 au total.</p>
+      <ol><li class=g><span>coiffeur</span><i style="--l:100.0%"></i><b>2 244</b></li><li class=g><span>coiffeur saint ouen</span><i style="--l:67.6%"></i><b>1 518</b></li><li><span>etoiles</span><i style="--l:20.8%"></i><b>467</b></li><li><span>etoile</span><i style="--l:16.5%"></i><b>371</b></li><li class=g><span>coiffeure</span><i style="--l:10.9%"></i><b>244</b></li></ol>
+      <p class="legende">Source : statistiques Google du salon, relevées le 30 décembre 2026 et publiées avec son accord. Les actions couvrent juillet à décembre 2026. Note Google à la même date : 5,0 avec 1 312 avis, que le salon doit à son travail.</p>
+    </div>
     <a class="lien reveal" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%89toiles%20Coiffeur%2016%20Rue%20Raspail%2093400%20Saint-Ouen-sur-Seine" target="_blank" rel="noopener">Voir la fiche sur Google Maps</a>
   </div>
 </section>
