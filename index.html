@@ -2,6 +2,8 @@
 <html lang="fr" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://embed.figma.com https://www.figma.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joseph Hamdy Kamal — Chargé de Projet Digital & Coordinateur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1184,7 +1186,7 @@ footer {
     </h2>
     <div class="about-grid">
       <div class="about-img-wrap reveal left" style="transition-delay:0.2s">
-        <img src="joe-design-macbook.jpg.png" alt="Joseph Hamdy Kamal at work" onerror="this.src='photo-profil.jpg'">
+        <img src="joe-design-macbook.jpg.png" alt="Joseph Hamdy Kamal at work" data-secours="photo-profil.jpg">
         <div class="about-img-caption">Studio / Paris · 2026</div>
       </div>
       <div class="about-text reveal right" style="transition-delay:0.25s">
@@ -1242,7 +1244,7 @@ footer {
     <div class="project-card wide reveal up">
       <div class="project-number">01 / 09</div>
       <div class="project-bg-fallback" style="position:absolute;inset:0;background:linear-gradient(135deg,#071a0e 0%,#0d2b1a 60%,#071410 100%);z-index:0"></div>
-      <img src="vitalpass-cover.png" alt="VitalPass iOS App" style="position:relative;z-index:1;object-position:right center" onerror="this.style.display='none'">
+      <img src="vitalpass-cover.png" alt="VitalPass iOS App" style="position:relative;z-index:1;object-position:right center" data-secours="cacher">
       <div class="project-overlay" style="z-index:2">
         <div class="project-cat">iOS App · PMO · UI/UX Figma · Swift/SwiftUI · Tech For Good</div>
         <div class="project-name">VitalPass — App iOS d'Urgence Médicale</div>
@@ -1251,8 +1253,8 @@ footer {
           <span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.2rem 0.6rem;border:1px solid rgba(74,222,128,0.4);color:#4ade80;letter-spacing:0.1em">Apple Foundation × Simplon</span>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.2rem 0.6rem;border:1px solid rgba(201,164,110,0.25);color:var(--muted);letter-spacing:0.1em">Équipe · 4 semaines</span>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.2rem 0.6rem;border:1px solid rgba(201,164,110,0.25);color:var(--muted);letter-spacing:0.1em">Swift · Figma · Agile</span>
-          <a href="VitalPass_PMO_Joseph-Hamdy-Kamal.pdf" download style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.2rem 0.6rem;border:1px solid rgba(201,164,110,0.4);color:var(--gold);letter-spacing:0.1em;text-decoration:none;transition:background 0.2s" onmouseover="this.style.background='rgba(201,164,110,0.1)'" onmouseout="this.style.background='transparent'">↓ Voir le dossier PDF</a>
-          <button onclick="document.getElementById('figmaModal').classList.add('open')" style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.2rem 0.8rem;border:1px solid rgba(74,222,128,0.5);color:#4ade80;letter-spacing:0.1em;background:rgba(74,222,128,0.07);cursor:pointer;transition:background 0.2s" onmouseover="this.style.background='rgba(74,222,128,0.15)'" onmouseout="this.style.background='rgba(74,222,128,0.07)'">▶ Voir la présentation Figma</button>
+          <a href="VitalPass_PMO_Joseph-Hamdy-Kamal.pdf" download style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.2rem 0.6rem;border:1px solid rgba(201,164,110,0.4);color:var(--gold);letter-spacing:0.1em;text-decoration:none;transition:background 0.2s" data-survol="rgba(201,164,110,0.1)">↓ Voir le dossier PDF</a>
+          <button data-ouvre="figmaModal" style="font-family:'IBM Plex Mono',monospace;font-size:0.52rem;padding:0.2rem 0.8rem;border:1px solid rgba(74,222,128,0.5);color:#4ade80;letter-spacing:0.1em;background:rgba(74,222,128,0.07);cursor:pointer;transition:background 0.2s" data-survol="rgba(74,222,128,0.15)">▶ Voir la présentation Figma</button>
         </div>
       </div>
     </div>
@@ -1307,7 +1309,7 @@ footer {
     <!-- Card 05: Rattan Palace, site -->
     <div class="project-card reveal up" style="transition-delay:0.1s">
       <div class="project-number">05 / 09</div>
-      <img src="WEBSITE VIEW DESKTOP.png" alt="Rattan Palace" onerror="this.style.background='linear-gradient(135deg,#0a0d07,#161a0d)'">
+      <img src="WEBSITE VIEW DESKTOP.png" alt="Rattan Palace" data-secours="#0a0d07,#161a0d">
       <div class="project-overlay">
         <div class="project-cat">E-Commerce · PrestaShop · Identité Visuelle</div>
         <div class="project-name">Rattan Palace</div>
@@ -1321,7 +1323,7 @@ footer {
     <!-- Card 06: Khayal -->
     <div class="project-card reveal up" style="transition-delay:0.15s">
       <div class="project-number">06 / 09</div>
-      <img src="khayal-desktop.jpg" alt="Khayal & Co" onerror="this.style.background='linear-gradient(135deg,#08080a,#12101a)'">
+      <img src="khayal-desktop.jpg" alt="Khayal & Co" data-secours="#08080a,#12101a">
       <div class="project-overlay">
         <div class="project-cat">Luxury UI · Site Vitrine · Minimalisme</div>
         <div class="project-name">Khayal & Co</div>
@@ -1335,7 +1337,7 @@ footer {
     <!-- Card 07: Morpholia -->
     <div class="project-card reveal up" style="transition-delay:0.2s">
       <div class="project-number">07 / 09</div>
-      <img src="morpholia-project.png" alt="Morpholia" onerror="this.style.background='linear-gradient(135deg,#0a0710,#160d20)'">
+      <img src="morpholia-project.png" alt="Morpholia" data-secours="#0a0710,#160d20">
       <div class="project-overlay">
         <div class="project-cat">UX Research · Accessibilité · Mode Inclusive</div>
         <div class="project-name">Morpholia</div>
@@ -1346,7 +1348,7 @@ footer {
     <!-- Card 08: Interior 3D -->
     <div class="project-card reveal up" style="transition-delay:0.25s">
       <div class="project-number">08 / 09</div>
-      <img src="design-dressing-1.jpg" alt="Architecture 3D" onerror="this.style.background='linear-gradient(135deg,#0a0807,#1a1410)'">
+      <img src="design-dressing-1.jpg" alt="Architecture 3D" data-secours="#0a0807,#1a1410">
       <div class="project-overlay">
         <div class="project-cat">3D · AutoCAD · Architecture d'intérieur</div>
         <div class="project-name">Interior Rendering</div>
@@ -1357,7 +1359,7 @@ footer {
     <!-- Card 09: Hilton — WIDE -->
     <div class="project-card wide reveal up" style="transition-delay:0.3s">
       <div class="project-number">09 / 09</div>
-      <img src="hilton-1.jpeg" alt="Hilton Hospitality" style="object-position:center" onerror="this.style.background='linear-gradient(135deg,#080609,#100d14)'">
+      <img src="hilton-1.jpeg" alt="Hilton Hospitality" style="object-position:center" data-secours="#080609,#100d14">
       <div class="project-overlay">
         <div class="project-cat">Corporate UX · App Mobile · Hôtellerie de luxe</div>
         <div class="project-name">Hilton Hospitality — Réservation Mobile</div>
@@ -2379,215 +2381,6 @@ footer {
 </div>
 
 <!-- SCRIPTS -->
-<script>
-/* ─── LOADER ─── */
-window.addEventListener('load', () => {
-  const bar = document.getElementById('loader-bar');
-  const loader = document.getElementById('loader');
-  bar.style.width = '100%';
-  setTimeout(() => {
-    loader.classList.add('hidden');
-    // Trigger initial reveals after load
-    document.querySelectorAll('.reveal').forEach(el => {
-      if (isInViewport(el)) el.classList.add('visible');
-    });
-  }, 1400);
-});
-
-/* ─── CUSTOM CURSOR ─── */
-const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX - 10 + 'px';
-  cursor.style.top = e.clientY - 10 + 'px';
-});
-document.querySelectorAll('a, button, .project-card, .step-item, .tool-item').forEach(el => {
-  el.addEventListener('mouseenter', () => cursor.classList.add('expanded'));
-  el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
-});
-
-/* ─── CARTES QUI RÉAGISSENT À LA SOURIS ─── */
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.project-card').forEach(c => {
-    const img = c.querySelector('img');
-    c.classList.add('bouge');
-    c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%');
-      if (img) img.style.translate = `${(0.5 - x) * 5}% ${(0.5 - y) * 5}%`;
-    });
-    c.addEventListener('pointerleave', () => { if (img) img.style.translate = ''; });
-  });
-}
-
-/* ─── SCROLL REVEAL ─── */
-function isInViewport(el) {
-  const rect = el.getBoundingClientRect();
-  return rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
-}
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-/* ─── NAVBAR ─── */
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-/* ─── ACTIVE NAV LINK + MOBILE MENU ACTIVE ─── */
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-const mobileItems = document.querySelectorAll('.mobile-menu-item');
-
-function updateActiveNav() {
-  let current = 'hero';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 140) current = s.id;
-  });
-  navLinks.forEach(a => {
-    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
-  });
-  mobileItems.forEach(item => {
-    item.classList.toggle('active-section', item.getAttribute('data-section') === current);
-  });
-}
-window.addEventListener('scroll', updateActiveNav, { passive: true });
-updateActiveNav();
-
-/* ─── HAMBURGER / FULLSCREEN MENU ─── */
-const hamburger   = document.getElementById('hamburger');
-const mobileMenu  = document.getElementById('mobileMenu');
-
-function openMenu() {
-  hamburger.classList.add('open');
-  mobileMenu.classList.add('open');
-  mobileMenu.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-function closeMenu() {
-  hamburger.classList.remove('open');
-  mobileMenu.classList.remove('open');
-  mobileMenu.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-hamburger.addEventListener('click', () => {
-  mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
-});
-
-// Close on link click
-mobileItems.forEach(item => {
-  item.addEventListener('click', () => {
-    closeMenu();
-  });
-});
-
-// Close on Escape key
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeMenu();
-});
-
-/* ─── FIGMA MODAL ─── */
-(function(){
-  const modal  = document.getElementById('figmaModal');
-  const frame  = document.getElementById('figmaFrame');
-  const close  = document.getElementById('figmaClose');
-  if(!modal) return;
-
-  function openModal() {
-    // Lazy-load the iframe only when opened
-    if (!frame.src || frame.src === window.location.href) {
-      frame.src = frame.getAttribute('data-src');
-    }
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal() {
-    modal.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  close.addEventListener('click', closeModal);
-  modal.addEventListener('click', e => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-  });
-
-  // Also hook the card button (already uses inline onclick, but let's reinforce)
-  document.querySelectorAll('[onclick*="figmaModal"]').forEach(btn => {
-    btn.removeAttribute('onclick');
-    btn.addEventListener('click', e => { e.stopPropagation(); openModal(); });
-  });
-})();
-
-/* ─── TESTIMONIALS CAROUSEL ─── */
-(function(){
-  const track   = document.getElementById('testiTrack');
-  const prev    = document.getElementById('testiPrev');
-  const next    = document.getElementById('testiNext');
-  const dotsWrap= document.getElementById('testiDots');
-  if(!track) return;
-
-  const cards   = Array.from(track.children);
-  const visible = () => window.innerWidth <= 900 ? 1 : 2;
-  let current   = 0;
-
-  function totalPages(){ return Math.ceil(cards.length / visible()); }
-
-  function buildDots(){
-    dotsWrap.innerHTML = '';
-    for(let i=0;i<totalPages();i++){
-      const d = document.createElement('button');
-      d.className = 'testi-dot' + (i===current?' active':'');
-      d.addEventListener('click', ()=>{ current=i; render(); });
-      dotsWrap.appendChild(d);
-    }
-  }
-
-  function render(){
-    const v = visible();
-    const cardWidth = track.parentElement.offsetWidth;
-    const gap = 24;
-    const step = (cardWidth / v) + (v===1?0:gap/2);
-    track.style.transform = `translateX(-${current * (cardWidth + gap)}px)`;
-    dotsWrap.querySelectorAll('.testi-dot').forEach((d,i)=>{
-      d.classList.toggle('active', i===current);
-    });
-  }
-
-  prev.addEventListener('click', ()=>{ current = Math.max(0, current-1); render(); });
-  next.addEventListener('click', ()=>{ current = Math.min(totalPages()-1, current+1); render(); });
-  window.addEventListener('resize', ()=>{ current=0; buildDots(); render(); });
-
-  buildDots();
-  render();
-
-  // Touch/swipe support
-  let startX = 0;
-  track.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; }, {passive:true});
-  track.addEventListener('touchend', e=>{
-    const diff = startX - e.changedTouches[0].clientX;
-    if(Math.abs(diff)>50){
-      if(diff>0) next.click(); else prev.click();
-    }
-  });
-})();
-
-/* ─── CONTACT FORM SUBMIT SIMULATION ─── */
-document.querySelector('.btn-submit').addEventListener('click', function() {
-  // Ouvre un e-mail prêt à envoyer : le message part vraiment, sans passer par un service tiers.
-  const f = this.closest('.contact-form');
-  const [nom, email, sujet] = [...f.querySelectorAll('input')].map(i => i.value.trim());
-  const message = f.querySelector('textarea').value.trim();
-  if (!message) { f.querySelector('textarea').focus(); return; }
-  const corps = message + '\n\n' + [nom, email].filter(Boolean).join('\n');
-  window.location.href = 'mailto:eng.joseph.h.kamal@gmail.com?subject=' + encodeURIComponent(sujet || 'Contact depuis le portfolio') + '&body=' + encodeURIComponent(corps);
-  this.textContent = 'Votre messagerie s\'ouvre…';
-  setTimeout(() => { this.textContent = 'Envoyer le message →'; }, 4000);
-});
-</script>
+<script src="script.js"></script>
 </body>
 </html>

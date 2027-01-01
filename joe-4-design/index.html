@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joe 4 Design, l'identité de mon studio — Joseph Hamdy Kamal</title>
 <meta name="description" content="Étude de cas : la refonte de l'identité visuelle de Joe 4 Design, mon studio de création graphique. Logo, couleurs, motif, carte de visite, réseaux sociaux et site.">
@@ -253,7 +255,7 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<script src="../js.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="hk" d="M368 150.59H446V352.09H604V150.59H682V404.12L915.02 150.59H948.98L852.68 255.36L996.99 610.59H866.52L762.2 353.8L682 441.06V610.59H604V377.09H446V610.59H368ZM222 150.59H300V467.59C300 550.43 232.85 617.59 150 617.59C67.15 617.59 0 550.43 0 467.59H78C78 536.63 110.23 592.59 150 592.59C189.77 592.59 222 536.63 222 467.59Z"/><path id="dt" d="M1102.99 569.59C1102.99 592.23 1084.63 610.59 1061.99 610.59C1039.35 610.59 1020.99 592.23 1020.99 569.59C1020.99 546.95 1039.35 528.59 1061.99 528.59C1084.63 528.59 1102.99 546.95 1102.99 569.59Z"/><path id="cr" d="M202.26 116.59 183.19 51.42C182.44 51.55 181.68 51.62 180.9 51.62C173.53 51.62 167.55 45.64 167.55 38.27C167.55 30.9 173.53 24.92 180.9 24.92C188.27 24.92 194.25 30.9 194.25 38.27C194.25 43.79 190.9 48.52 186.13 50.56C207.73 75.88 240.3 76.57 255.26 25.41C250.76 23.26 247.65 18.67 247.65 13.35C247.65 5.98 253.63 0 261 0C268.37 0 274.35 5.98 274.35 13.35C274.35 18.67 271.24 23.26 266.74 25.41C281.7 76.57 314.27 75.88 335.87 50.56C331.1 48.52 327.75 43.79 327.75 38.27C327.75 30.9 333.73 24.92 341.1 24.92C348.47 24.92 354.45 30.9 354.45 38.27C354.45 45.64 348.47 51.62 341.1 51.62C340.32 51.62 339.56 51.55 338.81 51.42L319.74 116.59Z"/></defs></svg>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <nav aria-label="Navigation"><a href="../" class="nav-logo">JOSEPH<span>.</span>HK</a><div class="nav-r"><a href="../#portfolio">← Tous les projets</a><a href="../#contact" class="nav-cta">Contact</a></div></nav>
@@ -397,26 +399,5 @@ footer a{text-decoration:none;margin-right:1.4rem}footer a:hover{color:var(--gol
 </section>
 </main>
 <footer><div>© 2026 Joseph Hamdy Kamal</div><div><a href="https://www.linkedin.com/company/111306438/" target="_blank" rel="noopener">LinkedIn Joe 4 Design</a><a href="mailto:joe4design.jhk@gmail.com">Email</a></div></footer>
-<script>
-const $=(s,r=document)=>[...r.querySelectorAll(s)];
-/* apparition au défilement */
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  $('.reveal').forEach(e=>io.observe(e));
-}else $('.reveal').forEach(e=>e.classList.add('visible'));
-/* curseur du portfolio */
-const cur=document.getElementById('cursor');
-addEventListener('mousemove',e=>{cur.style.left=e.clientX-10+'px';cur.style.top=e.clientY-10+'px'});
-$('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('expanded'));el.addEventListener('mouseleave',()=>cur.classList.remove('expanded'))});
-/* copie des couleurs */
-const aide=document.getElementById('aide');
-$('[data-hex]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.hex);aide.textContent=b.dataset.hex+' copié.'}catch{aide.textContent='Code couleur : '+b.dataset.hex}}));
-/* carte de visite : suit la souris, se retourne au clic, fait un tour en arrivant */
-{const c=document.getElementById('c3d'),v=document.getElementById('pivot'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;let dos=0,t;
-const tourne=(x,y)=>v.style.transform=`rotateX(${x}deg) rotateY(${dos*180+y}deg)`;
-c.addEventListener('click',()=>{dos=1-dos;v.classList.remove('suit');tourne(0,0)});
-if(!calme){c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();clearTimeout(t);t=setTimeout(()=>v.classList.add('suit'),250);tourne((.5-(e.clientY-r.top)/r.height)*18,((e.clientX-r.left)/r.width-.5)*24)});
-c.addEventListener('pointerleave',()=>{clearTimeout(t);v.classList.remove('suit');tourne(0,0)});
-const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();v.animate([{transform:'translateY(70px) rotateX(24deg) rotateY(-360deg)'},{transform:'none'}],{duration:1800,easing:'cubic-bezier(.2,1,.3,1)'})},{threshold:.3});o.observe(c)}}
-</script>
+<script src="script.js"></script>
 </body></html>
